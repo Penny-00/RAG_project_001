@@ -9,7 +9,7 @@ from .retriever import build_vectorstore, get_dense_retriever, get_sparse_retrie
 from .chain import make_qa_chain, make_summarize_chain
 
 st.set_page_config(page_title="RAG+ (Hybrid + Reranker + OCR + Summarize)", layout="wide")
-st.title("📚 RAG+ — Hybrid Retrieval with Cross-Encoder Reranking")
+st.title("📚 DocuSense — turning long reads into quick insights.")
 
 # Session state
 if "session_dir" not in st.session_state:
