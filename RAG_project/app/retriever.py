@@ -3,11 +3,24 @@ retriever.py
 Hybrid retrieval: Dense + Sparse, with optional Cross-Encoder reranker.
 """
 import os
-from typing import List, Tuple
-from langchain_community.vectorstores import Chroma
-from langchain_community.embeddings import HuggingFaceEmbeddings
-from langchain_community.retrievers import BM25Retriever
-from langchain_community.docstore.document import Document
+import pickle
+from typing import List, Tuple, Optional, Dict, Any
+from pathlib import Path
+import numpy as np
+from sentence_transformers import SentenceTransformer
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+# LangChain imports
+try:
+    from langchain_community.docstore.document import Document
+    from langchain_community.vectorstores import Chroma
+    from langchain_community.embeddings import HuggingFaceEmbeddings
+    from langchain_community.retrievers import BM25Retriever
+    LANGCHAIN_AVAILABLE = True
+except ImportError:
+    LANGCHAIN_AVAILABLE = False
+
 from . import settings
 
 # Optional cross-encoder

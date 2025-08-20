@@ -1,9 +1,11 @@
 """
 Builds the chains for QA and Summarization with strict prompts and citations.
 """
-from typing import List, Tuple
+import os
+from typing import List, Dict, Any
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnableLambda, RunnableParallel
+from langchain_core.prompts import PromptTemplate
 from langchain_groq import ChatGroq
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain_community.docstore.document import Document

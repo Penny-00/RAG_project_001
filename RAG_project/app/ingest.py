@@ -6,12 +6,26 @@ Document ingestion:
 - Semantic + hierarchical chunking: split by headings, then recursive char splitter.
 """
 import os
-import re
-from typing import List, Tuple
-from langchain_community.document_loaders import PyPDFLoader
-from langchain_community.docstore.document import Document
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-from . import settings
+import tempfile
+import shutil
+from pathlib import Path
+from typing import List, Optional, Dict, Any
+
+# Try to import PyMuPDF (fitz)
+try:
+    import fitz  # PyMuPDF
+    FITZ_AVAILABLE = True
+except ImportError:
+    FITZ_AVAILABLE = False
+
+# Try to import PyPDFLoader
+try:
+    from langchain_community.document_loaders import PyPDFLoader
+    from langchain_community.docstore.document import Document
+    from langchain_text_splitters import RecursiveCharacterTextSplitter
+    PYPDF_AVAILABLE = True
+except ImportError:
+    PYPDF_AVAILABLE = False
 
 # Optional imports for OCR (safe if not installed)
 try:
@@ -21,6 +35,11 @@ try:
     OCR_AVAILABLE = True
 except Exception:
     OCR_AVAILABLE = False
+
+# Import re module for regex operations
+import re
+
+from . import settings
 
 HEADER_FOOTER_MAX_LINES = 3
 

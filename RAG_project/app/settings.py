@@ -1,6 +1,11 @@
 import os
 from dotenv import load_dotenv
-from .. import config
+import sys
+import pathlib
+
+# Add the parent directory to Python path to import config
+sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
+import config
 
 # Load environment variables
 load_dotenv()
